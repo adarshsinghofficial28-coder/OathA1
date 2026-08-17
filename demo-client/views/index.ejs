@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Awesome App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="http://localhost:3000/css/style.css" />
+</head>
+<body>
+  <div class="card">
+    <header class="header">
+      <img class="logo" src="http://localhost:3000/images/autha-logo.svg" alt="authA" />
+      <h1>My Awesome App</h1>
+      <div class="subtitle">A third-party app using <span class="g-blue">authA</span> (OAuth 2.0)</div>
+    </header>
+
+    <div class="center stack">
+      <a class="btn-google" href="<%= authorizeUrl %>">
+        <img src="http://localhost:3000/images/autha-logo.svg" alt="authA" style="width:20px;height:20px;" />
+        Sign in with authA
+      </a>
+      <p class="muted" style="margin-top:14px;">Standards-based OAuth 2.0 authorization-code flow</p>
+    </div>
+
+    <div class="foot">
+      <a href="#">Help</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</body>
+</html>

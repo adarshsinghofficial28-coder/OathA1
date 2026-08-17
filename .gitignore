@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Runtime / sensitive data (DO NOT commit - contain secrets, tokens & hashes)
+tokens.json
+logins.json
+users.json
+clients.json
+server.pid
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db

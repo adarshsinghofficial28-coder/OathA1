@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>authA Developer Console</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="card wide">
+    <header class="header">
+      <img class="logo" src="/images/autha-logo.svg" alt="authA" />
+      <h1>authA Developer Console</h1>
+      <div class="subtitle">
+        Signed in as <strong><%= user.username %></strong>
+        &nbsp;·&nbsp; <a class="link" href="/logout">Sign out</a>
+      </div>
+    </header>
+
+    <p class="center" style="margin:2px 0 6px;">
+      <a class="link" href="/logins">📊 View sign-in activity (which users signed in to your apps)</a>
+    </p>
+
+    <% if (newClient) { %>
+      <div class="notice">
+        <strong>🎉 OAuth client created!</strong> Copy your credentials, or download the
+        ready-to-use integration file below.
+        <div>
+          <span class="mono">client_id:</span> <code class="wrap"><%= newClient.client_id %></code>
+        </div>
+        <% if (newClient.public) { %>
+          <span class="badge">Public client — PKCE (no secret)</span>
+        <% } else { %>
+          <div>
+            <span class="mono">client_secret:</span> <code class="wrap"><%= newClient.client_secret %></code>
+          </div>
+        <% } %>
+        <div>
+          <span class="mono">redirect_uri:</span> <code class="wrap"><%= newClient.redirect_uri %></code>
+        </div>
+        <div>
+          <span class="mono">Authorize URL:</span><br />
+          <code class="wrap">http://localhost:3000/oauth/authorize?response_type=code&amp;client_id=<%= newClient.client_id %>&amp;redirect_uri=<%= encodeURIComponent(newClient.redirect_uri) %>&amp;state=xyz</code>
+        </div>
+        <p style="margin:10px 0 0;">
+          <a class="btn-primary" style="text-decoration:none;" href="/console/download/<%= newClient.client_id %>">⬇ Download integration file (autha-app.js)</a>
+        </p>
+      </div>
+    <% } %>
+
+    <h2>Forgot something? Download again</h2>
+    <p class="muted">Any of the apps below can be re-downloaded anytime from its card.</p>
+
+    <h2>Create an OAuth client</h2>
+    <form method="post" action="/console" class="text-left">
+      <div class="field">
+        <input id="name" name="name" placeholder=" " required autofocus />
+        <label for="name">App name</label>
+      </div>
+      <div class="field">
+        <input id="redirect_uri" name="redirect_uri" type="url" placeholder=" " required />
+        <label for="redirect_uri">Authorized redirect URI</label>
+      </div>
+      <p class="muted">Example: http://localhost:4000/callback</p>
+
+      <label class="check">
+        <input type="checkbox" name="is_public" value="on" />
+        <span>This is a <strong>public client</strong> (mobile / native / single-page app) — uses PKCE, no client secret</span>
+      </label>
+
+      <button class="btn-primary" type="submit">Create OAuth client</button>
+    </form>
+
+    <h2>Your clients</h2>
+    <% if (clients.length === 0) { %>
+      <p class="muted">You have not registered any apps yet.</p>
+    <% } else { %>
+      <div class="cols">
+        <% clients.forEach(function (c) { %>
+          <div class="app-card">
+            <h3><%= c.name %> <% if (c.public) { %><span class="badge">Public (PKCE)</span><% } %></h3>
+            <p><span class="mono">client_id:</span><br /><code class="wrap"><%= c.client_id %></code></p>
+            <% if (c.public) { %>
+              <p><span class="badge">No client secret — uses PKCE</span></p>
+            <% } else { %>
+              <p><span class="mono">client_secret:</span><br /><code class="wrap"><%= c.client_secret %></code></p>
+            <% } %>
+            <p><span class="mono">redirect_uri:</span><br /><code class="wrap"><%= c.redirect_uri %></code></p>
+            <p class="muted">Created: <%= c.created_at %></p>
+            <p class="muted" style="color:#185abc;">👤 Sign-ins: <strong><%= counts[c.client_id] || 0 %></strong></p>
+            <a class="btn-secondary" style="text-decoration:none;" href="/console/download/<%= c.client_id %>">⬇ Download integration file</a>
+          </div>
+        <% }); %>
+      </div>
+    <% } %>
+
+    <h2>How integration works</h2>
+    <div class="notice" style="background:#f8fafc;color:#202124;border:1px solid #e2e8f0;">
+      <ol style="margin:0;padding-left:18px;">
+        <li>Create a client and note the <code>redirect_uri</code> you set.</li>
+        <li>Download the integration file (it already contains your credentials + flow).</li>
+        <li>Put <code>autha-app.js</code> in your project, run <code>npm install express</code>, then <code>node autha-app.js</code>.</li>
+        <li>Open the printed URL — users click "Sign in with authA", authA authenticates them, and redirects back to your app. ✅</li>
+      </ol>
+    </div>
+
+    <p style="margin-top:24px;"><a class="link" href="/">&larr; Back to home</a></p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authorize <%= client.name %> - authA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="card">
+    <header class="header">
+      <img class="logo" src="/images/autha-logo.svg" alt="authA" />
+      <h1>Sign in with <span class="g-blue">authA</span></h1>
+    </header>
+
+    <p class="permission">
+      <strong><%= client.name %></strong> wants to access your account
+      <strong><%= user.username %></strong>
+    </p>
+    <p class="center muted">This will allow <strong><%= client.name %></strong> to:</p>
+
+    <ul class="scope-list">
+      <% scopes.forEach(function (s) { %>
+        <li>View your basic profile (<%= s %>)</li>
+      <% }); %>
+    </ul>
+
+    <form method="post" action="/oauth/authorize" class="text-left">
+      <input type="hidden" name="client_id" value="<%= client.client_id %>" />
+      <input type="hidden" name="redirect_uri" value="<%= client.redirect_uri %>" />
+      <input type="hidden" name="state" value="<%= state %>" />
+      <input type="hidden" name="code_challenge" value="<%= code_challenge %>" />
+      <input type="hidden" name="code_challenge_method" value="<%= code_challenge_method %>" />
+      <input type="hidden" name="nonce" value="<%= nonce %>" />
+      <% if (client.public) { %>
+        <p class="muted">This app uses PKCE (public client).</p>
+      <% } %>
+
+      <div class="row">
+        <button class="btn-secondary" type="submit" name="approve" value="no">Cancel</button>
+        <button class="btn-primary" type="submit" name="approve" value="yes">Allow</button>
+      </div>
+    </form>
+
+    <div class="foot">
+      <a href="#">Help</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</body>
+</html>
