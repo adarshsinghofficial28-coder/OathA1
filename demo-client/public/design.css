@@ -1,0 +1,183 @@
+/* ============================================================
+   Demo app design system — vibrant · rounded · flat
+   Rhythm: 4px grid · very rounded · tight line-height (1.14)
+   Accent #0071E3 · Surface #FAFAFC · Text #000000
+   ============================================================ */
+:root {
+  --accent: #0071e3;
+  --accent-dark: #005ab6;
+  --surface: #fafafc;
+  --elevated: #fafafc;
+  --card: #f5f5f7;
+  --text: #000000;
+  --muted: #6b6b6b;
+  --focus: #0071e3;
+  --hairline: #e8e8ed;
+
+  --sp-4: 4px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-52: 52px;
+  --sp-60: 60px;
+  --sp-72: 72px;
+
+  --radius-pill: 999px;
+  --radius-card: 20px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--surface);
+  color: var(--text);
+  line-height: 1.14;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: var(--text); text-decoration: none; transition: color 0.15s ease; }
+a:hover { text-decoration: underline; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+/* ---------- Layout ---------- */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 var(--sp-24); }
+.center { text-align: center; }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: var(--sp-72) var(--sp-24) var(--sp-60);
+  text-align: center;
+}
+.hero h1 {
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.28px;
+  margin: 0 0 var(--sp-16);
+}
+.hero p {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.14;
+  color: var(--muted);
+  max-width: 640px;
+  margin: 0 auto var(--sp-40, 40px);
+}
+.hero .hint {
+  font-size: 17px;
+  color: var(--muted);
+  margin-top: var(--sp-16);
+}
+.hero .hint code { background: transparent; padding: 0; }
+
+/* ---------- Section ---------- */
+.section { padding: var(--sp-72) 0; }
+.section-title {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0 0 var(--sp-52);
+  text-align: center;
+}
+
+/* ---------- Pill buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 11px 21px;
+  font-size: 17px;
+  font-weight: 400;
+  font-family: inherit;
+  line-height: 1.14;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+.btn:hover { background: var(--accent-dark); color: #fff; text-decoration: none; }
+.btn:active { transform: scale(0.95); }
+.btn.btn-invert {
+  background: var(--text);
+}
+.btn.btn-invert:hover { background: #1d1d1f; }
+
+/* ---------- Cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--sp-20);
+}
+.card {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: 32px 28px;
+  text-align: left;
+}
+.card h3 { font-size: 22px; font-weight: 600; margin: 0 0 var(--sp-8); }
+.card p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.4; }
+
+/* ---------- Panels (callback) ---------- */
+.panel {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: var(--sp-40, 40px) var(--sp-32, 32px);
+  text-align: left;
+}
+.panel h2 { font-size: 24px; font-weight: 600; margin: 0 0 var(--sp-20); }
+.kv { font-size: 17px; margin: 0 0 var(--sp-12); }
+.kv .k { color: var(--muted); }
+.kv .v { display: inline-block; }
+code {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--sp-8);
+  padding: 2px var(--sp-8);
+  font-size: 14px;
+  font-family: 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+  word-break: break-all;
+}
+
+/* ---------- Badge / chip ---------- */
+.badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: var(--radius-pill);
+  padding: var(--sp-4) 14px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: var(--sp-20);
+}
+
+/* ---------- Footer ---------- */
+.foot {
+  border-top: 1px solid var(--hairline);
+  margin-top: var(--sp-60);
+  padding: var(--sp-24) 0 var(--sp-52);
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.foot a { color: var(--muted); margin: 0 var(--sp-12); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 734px) {
+  .hero { padding: var(--sp-52) var(--sp-16) var(--sp-40, 40px); }
+  .hero h1 { font-size: 40px; }
+  .hero p { font-size: 21px; }
+  .section-title { font-size: 28px; margin-bottom: var(--sp-32, 32px); }
+  .wrap { padding: 0 var(--sp-16); }
+}

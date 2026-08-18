@@ -1,0 +1,15 @@
+# Render.com blueprint - https://render.com/docs
+# Deploy: connect this repo on Render, pick "Blueprint", or just use this file.
+services:
+  - type: web
+    name: autha
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: PUBLIC_BASE_URL
+        value: https://your-domain.com
+      - key: SESSION_SECRET
+        generateValue: true

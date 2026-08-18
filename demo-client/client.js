@@ -16,6 +16,7 @@ const REDIRECT_URI = 'http://localhost:4000/callback';
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+app.use(express.static(path.join(__dirname, 'public')));
 
 // Step 1: Show a "Sign in with Auth" button.
 app.get('/', (req, res) => {

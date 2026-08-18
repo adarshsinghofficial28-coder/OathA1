@@ -29,11 +29,26 @@ const authCodes = new Map(); // short-lived one-time authorization codes
 
 // ---------------------- JWT / OpenID Connect (RS256) ----------------------
 const ISSUER = process.env.PUBLIC_BASE_URL || 'http://localhost:3000';
-const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', {
-  modulusLength: 2048
-});
-const JWK = publicKey.export({ format: 'jwk' });
+const RSA_KEY_FILE = path.join(DATA_DIR, 'oauth-rsa.pem');
 const KID = 'autha-rsa-2026';
+
+// Persist the RSA private key so ID tokens stay verifiable across restarts.
+function loadOrCreatePrivateKey() {
+  try {
+    return crypto.createPrivateKey(fs.readFileSync(RSA_KEY_FILE, 'utf8'));
+  } catch {
+    const pair = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
+    fs.writeFileSync(
+      RSA_KEY_FILE,
+      pair.privateKey.export({ type: 'pkcs8', format: 'pem' })
+    );
+    return pair.privateKey;
+  }
+}
+
+const privateKey = loadOrCreatePrivateKey();
+const publicKey = crypto.createPublicKey(privateKey);
+const JWK = publicKey.export({ format: 'jwk' });
 
 function b64url(input) {
   return Buffer.from(input).toString('base64url');

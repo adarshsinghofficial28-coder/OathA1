@@ -7,6 +7,7 @@ logins.json
 users.json
 clients.json
 server.pid
+oauth-rsa.pem
 
 # Environment variables
 .env

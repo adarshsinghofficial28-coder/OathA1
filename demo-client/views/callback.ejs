@@ -3,46 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Signed in! - authA</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="http://localhost:3000/css/style.css" />
+  <title>Signed in! - My Awesome App</title>
+  <link rel="stylesheet" href="/demo/design.css" />
 </head>
 <body>
-  <div class="card wide">
-    <header class="header">
-      <img class="logo" src="http://localhost:3000/images/autha-logo.svg" alt="authA" />
-      <h1>You signed in! 🎉</h1>
-      <div class="subtitle">Profile fetched from <span class="g-blue">authA</span> via <code>GET /oauth/me</code></div>
-    </header>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="badge">Signed in with authA</div>
+    <h1>Welcome, <%= me.username %>! 🎉</h1>
+    <p>Your profile was fetched securely from authA via <code>GET /oauth/me</code>.</p>
+  </section>
 
-    <div class="text-left">
+  <!-- Details -->
+  <section class="section wrap">
+    <div class="panel">
       <h2>Your profile</h2>
-      <div class="app-card">
-        <p><span class="mono">username:</span> <code><%= me.username %></code></p>
-        <p><span class="mono">email:</span> <code><%= me.email %></code></p>
-        <p><span class="mono">sub:</span> <code class="wrap"><%= me.sub %></code></p>
-      </div>
+      <p class="kv"><span class="k">username&nbsp;·&nbsp;</span><span class="v"><%= me.username %></span></p>
+      <p class="kv"><span class="k">email&nbsp;·&nbsp;</span><span class="v"><%= me.email %></span></p>
+      <p class="kv"><span class="k">sub&nbsp;·&nbsp;</span><span class="v"><code><%= me.sub %></code></span></p>
+    </div>
 
+    <div class="panel" style="margin-top:20px;">
       <h2>Tokens from <code>POST /oauth/token</code></h2>
-      <div class="app-card">
-        <p><span class="mono">access_token:</span><br /><code class="wrap"><%= tokenBody.access_token %></code></p>
-        <p><span class="mono">refresh_token:</span><br /><code class="wrap"><%= tokenBody.refresh_token %></code></p>
-        <p><span class="mono">expires_in:</span> <code><%= tokenBody.expires_in %></code> seconds</p>
-      </div>
-
-      <div class="center" style="margin-top:24px;">
-        <a class="btn-google" href="/">
-          <img src="http://localhost:3000/images/autha-logo.svg" alt="authA" style="width:18px;height:18px;" />
-          Try again
-        </a>
-      </div>
+      <p class="kv"><span class="k">access_token&nbsp;·&nbsp;</span><br /><code><%= tokenBody.access_token %></code></p>
+      <p class="kv"><span class="k">refresh_token&nbsp;·&nbsp;</span><br /><code><%= tokenBody.refresh_token %></code></p>
+      <p class="kv"><span class="k">expires_in&nbsp;·&nbsp;</span><span class="v"><%= tokenBody.expires_in %> seconds</span></p>
     </div>
 
-    <div class="foot">
-      <a href="#">Help</a>
-      <a href="#">Privacy</a>
-      <a href="#">Terms</a>
+    <div class="center" style="margin-top:40px;">
+      <a class="btn btn-invert" href="/">Sign out &amp; try again</a>
     </div>
-  </div>
+  </section>
+
+  <footer class="foot">
+    <span>My Awesome App</span>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+  </footer>
 </body>
 </html>

@@ -1,53 +1,271 @@
-/* public/css/style.css */
+:root {
+  --blue: #1a73e8;
+  --blue-dark: #1765cc;
+  --blue-focus: rgba(26, 115, 232, 0.2);
+  --text: #202124;
+  --subtext: #5f6368;
+  --border: #dadce0;
+  --bg: #f0f4f9;
+  --white: #ffffff;
+  --red: #d93025;
+  --red-bg: #fce8e6;
+  --red-border: #f5c6c2;
+}
+
+* { box-sizing: border-box; }
+
 body {
-    font-family: sans-serif;
-    margin: 20px;
-    background-color: #f4f4f4;
+  margin: 0;
+  font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
 }
 
-h1 {
-    color: #333;
+/* ---------------- Card ---------------- */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 448px;
+  padding: 48px 40px 36px;
+  box-shadow: 0 2px 6px rgba(60, 64, 67, 0.15), 0 1px 2px rgba(60, 64, 67, 0.3);
+}
+.card.wide { max-width: 800px; }
+
+/* ---------------- Header ---------------- */
+.header { text-align: center; margin-bottom: 8px; }
+.logo { width: 60px; height: 60px; }
+.header h1 {
+  font-size: 24px;
+  font-weight: 400;
+  margin: 14px 0 4px;
+  color: var(--text);
+}
+.header .subtitle { font-size: 16px; color: var(--text); }
+.center { text-align: center; }
+
+.g-blue { color: #4285f4; }
+.g-red { color: #ea4335; }
+.g-yellow { color: #fbbc05; }
+.g-green { color: #34a853; }
+
+/* ---------------- Floating-label fields ---------------- */
+.field { position: relative; margin-bottom: 20px; }
+.field input {
+  width: 100%;
+  font-size: 16px;
+  padding: 18px 14px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  outline: none;
+  background: var(--white);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field input:focus {
+  border: 2px solid var(--blue);
+  padding: 17px 13px 5px;
+  box-shadow: 0 0 0 3px var(--blue-focus);
+}
+.field label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--subtext);
+  font-size: 16px;
+  pointer-events: none;
+  transition: all 0.15s;
+}
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label {
+  top: 7px;
+  transform: none;
+  font-size: 11px;
+  color: var(--blue);
 }
 
-form div {
-    margin-bottom: 15px;
+/* ---------------- Buttons & links ---------------- */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 26px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 26px;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.btn-primary:hover {
+  background: var(--blue-dark);
+  box-shadow: 0 1px 3px rgba(26, 115, 232, 0.4);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--blue);
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+.btn-secondary:hover { background: var(--blue-focus); border-radius: 4px; }
+a.link {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+}
+a.link:hover { color: #174ea6; text-decoration: underline; }
+
+/* ---------------- Card footer ---------------- */
+.foot {
+  text-align: center;
+  margin-top: 30px;
+  color: var(--subtext);
+  font-size: 12px;
+}
+.foot a { color: var(--subtext); text-decoration: none; margin: 0 8px; }
+.foot a:hover { color: var(--text); }
+
+/* ---------------- Consent ---------------- */
+.permission { text-align: center; margin: 18px 0 4px; font-size: 15px; }
+.scope-list { list-style: none; padding: 0; margin: 8px 0 20px; }
+.scope-list li {
+  padding: 8px 0 8px 30px;
+  position: relative;
+  font-size: 15px;
+  color: var(--text);
+}
+.scope-list li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 18px;
 }
 
-label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
+/* ---------------- Console / home ---------------- */
+.text-left { text-align: left; }
+.card h2 { font-size: 18px; font-weight: 500; margin: 28px 0 12px; }
+.card h3 { font-size: 16px; font-weight: 500; margin: 0 0 8px; }
+.stack { margin-top: 12px; }
+.mono { color: var(--subtext); font-weight: 600; }
+code {
+  background: #f1f3f4;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+code.wrap { word-break: break-all; display: inline-block; max-width: 100%; }
+.cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.app-card {
+  background: #fafbfc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  text-align: left;
+}
+.notice {
+  background: #e8f0fe;
+  color: #185abc;
+  border: 1px solid #d2e3fc;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin: 12px 0;
+  text-align: left;
+  font-size: 14px;
+  word-break: break-all;
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #1a73e8;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 18px;
+}
+.muted { color: var(--subtext); font-size: 14px; }
+
+/* Google blue "Sign in with Auth" button for demo client */
+.btn-google {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  color: #3c4043;
+  border: 1px solid #747775;
+  border-radius: 4px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.3);
+}
+.btn-google:hover { background: #f8f9fa; }
+.btn-google svg { width: 20px; height: 20px; }
+
+/* ---------------- PKCE checkbox & badges ---------------- */
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--subtext);
+  margin: 4px 0 16px;
+  cursor: pointer;
+}
+.check input {
+  margin-top: 2px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+}
+.badge {
+  display: inline-block;
+  background: #e8f0fe;
+  color: #185abc;
+  border: 1px solid #d2e3fc;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 10px;
 }
 
-input[type="text"],
-input[type="email"],
-input[type="password"] {
-    width: 100%;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    box-sizing: border-box; /* Ensures padding doesn't affect width */
+/* ---------------- Sign-in activity table ---------------- */
+.logins-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
 }
-
-button {
-    background-color: #5cb85c;
-    color: white;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 16px;
+.logins-table th,
+.logins-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 10px 12px;
 }
-
-button:hover {
-    background-color: #4cae4c;
-}
-
-a {
-    color: #0275d8;
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
+.logins-table th {
+  color: var(--subtext);
+  font-weight: 500;
+  font-size: 13px;
 }

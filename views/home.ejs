@@ -1,14 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= title %></title>
-    <link rel="stylesheet" href="/css/style.css"> <!-- Example for linking CSS -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home - authA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
-    <h1>Welcome to the Home Page!</h1>
-    <p>This is your main content area.</p>
-    <a href="/signup">Sign Up</a> | <a href="/login">Login</a>
+  <div class="card">
+    <header class="header">
+      <img class="logo" src="/images/autha-logo.svg" alt="authA" />
+      <% if (user) { %>
+        <h1>Hi, <%= user.username %></h1>
+        <div class="subtitle">You are signed in to <span class="g-blue">authA</span></div>
+      <% } else { %>
+        <h1>Welcome</h1>
+        <div class="subtitle">Sign in to continue to <span class="g-blue">authA</span></div>
+      <% } %>
+    </header>
+
+    <div class="center stack">
+      <% if (user) { %>
+        <img src="/images/autha-logo.svg" alt="authA" style="width:96px;height:96px;">
+        <p class="muted">Signed in as <strong><%= user.username %></strong></p>
+        <div class="row" style="justify-content:center;">
+          <a class="btn-secondary" href="/console">Developer Console</a>
+          <a class="btn-primary" href="/logout" style="text-decoration:none;">Sign out</a>
+        </div>
+      <% } else { %>
+        <a class="btn-primary" href="/login" style="text-decoration:none;">Sign in</a>
+        <p class="muted" style="margin-top:16px;">New here? <a class="link" href="/signup">Create account</a></p>
+      <% } %>
+    </div>
+
+    <div class="foot">
+      <span>English (United States)</span>
+      <span>·</span>
+      <a href="#">Help</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
 </body>
 </html>
