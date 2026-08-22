@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/demo/design.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="logo">Demo App</div>
+      <nav>
+        <a href="/demo" class="nav-link">Home</a>
+        <a href="/demo/callback" class="nav-link">Callback</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <div class="hero-content">
+        <h1>Demo Application</h1>
+        <p>This is a demo third-party app using <a href="/" class="link">authA</a> for authentication.</p>
+        <div class="cta-buttons">
+          <a href="<%= authorizeUrl %>" class="btn">Sign in with authA</a>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

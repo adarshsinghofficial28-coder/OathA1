@@ -3,50 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Awesome App</title>
-  <link rel="stylesheet" href="/demo/design.css" />
+  <title>Pulse App — Demo Client</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
-  <!-- Hero -->
-  <section class="hero">
-    <div class="badge">Powered by authA</div>
-    <h1>One tap to sign in.<br />No passwords to remember.</h1>
-    <p>My Awesome App uses authA so your identity stays private and secure.
-       One click, and you're in — we redirect you back automatically.</p>
-    <a class="btn" href="<%= authorizeUrl %>">Sign in with authA</a>
-    <p class="hint">OAuth 2.0 · PKCE ready · RS256 ID tokens</p>
-  </section>
+  <div class="wrap">
+    <header class="navbar">
+      <div class="identity">
+        <div class="avatar">◉</div>
+        <div class="name">Pulse App</div>
+        <div class="email">third-party demo client</div>
+      </div>
+      <nav>
+        <a href="/" class="nav-pill">authA Console</a>
+        <a href="/demo" class="nav-pill">Home</a>
+      </nav>
+    </header>
+  </div>
 
-  <!-- Section -->
-  <section class="section wrap">
-    <h2 class="section-title">Why you'll love it</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>Secure</h3>
-        <p>Identity is verified by authA with signed tokens — we never handle passwords.</p>
+  <main class="demo-hero">
+    <div>
+      <span class="chip chip-soft">⚡ OAuth 2.0 powered demo</span>
+      <h1 style="margin-top:16px;">Sign in with<br />one tap.</h1>
+      <p>A fully functional third-party app talking to authA's authorization server. Tap the button to run the whole flow — authorize, token exchange, profile fetch.</p>
+      <div class="demo-points">
+        <div class="demo-point"><span class="dot"></span> Authorization code + PKCE-style state</div>
+        <div class="demo-point"><span class="dot"></span> Access tokens via /oauth/token</div>
+        <div class="demo-point"><span class="dot"></span> Identity profile via /oauth/me</div>
       </div>
-      <div class="card">
-        <h3>Private</h3>
-        <p>Only the profile details you approve are shared. You stay in control.</p>
-      </div>
-      <div class="card">
-        <h3>Fast</h3>
-        <p>A single click. No forms, no friction — straight back into the app.</p>
+      <div class="cta-row">
+        <a href="<%= authorizeUrl %>" class="btn btn-accent">Sign in with authA</a>
+        <a href="/" class="btn btn-ghost">About authA</a>
       </div>
     </div>
-  </section>
 
-  <!-- Second hero -->
-  <section class="hero">
-    <h1>Ready when you are.</h1>
-    <p>Start your session in seconds with your authA account.</p>
-    <a class="btn" href="<%= authorizeUrl %>">Get started</a>
-  </section>
-
-  <footer class="foot">
-    <span>My Awesome App</span>
-    <a href="#">Privacy</a>
-    <a href="#">Terms</a>
-  </footer>
+    <div class="hero-visual">
+      <div class="feat-tile"><i>🔐</i><div><b>Secure exchange</b><span>Tokens never hit your app directly</span></div></div>
+      <div class="feat-tile"><i>👤</i><div><b>Verified identity</b><span>Real profile from the authA user store</span></div></div>
+      <div class="feat-tile"><i>📜</i><div><b>Audit trail</b><span>Every consent recorded in the activity log</span></div></div>
+    </div>
+  </main>
 </body>
 </html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Access — authA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="navbar">
+      <div class="identity">
+        <div class="avatar">🔌</div>
+        <div class="name">API access</div>
+        <div class="email">personal tokens · signed in as <%= user.username %></div>
+      </div>
+      <nav>
+        <a href="/" class="nav-pill">Dashboard</a>
+        <a href="/settings" class="nav-pill">Settings</a>
+        <a href="/logins" class="nav-pill">Activity</a>
+        <a href="/api" class="nav-pill" style="background:#000;color:#fff;">API</a>
+        <a href="/logout" class="btn-sm" style="background:#000;color:#fff;border-radius:50px;display:inline-flex;align-items:center;padding:8px 16px;">Sign out</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="page-head">
+        <div class="page-title">API <span style="color:var(--accent);">access</span></div>
+        <div class="page-sub">Personal access tokens for integrating with the authA API. Treat them like passwords.</div>
+      </div>
+
+      <% if (newToken) { %>
+        <div class="notice" id="new-token">✅ Token created — copy it now, it won't be shown again.</div>
+        <div class="token-row" style="flex-direction:column;align-items:stretch;margin-top:16px;">
+          <div class="muted" style="margin-bottom:8px;">Your new personal access token</div>
+          <code class="secret-block"><%= newToken.access_token %></code>
+        </div>
+      <% } %>
+      <% if (error) { %><div class="err-msg" style="margin:16px 0;"><%= error %></div><% } %>
+
+      <div class="split" style="align-items:start;margin-top:8px;">
+        <!-- Left: generate -->
+        <div style="display:grid;gap:var(--sp24);">
+          <section class="settings-card">
+            <h2>Generate a token</h2>
+            <p class="muted" style="margin:8px 0 20px;">Tokens are scoped to your account and expire after 90 days.</p>
+            <form method="post" action="/api/tokens">
+              <button type="submit" class="btn btn-accent btn-block">+ Generate new token</button>
+            </form>
+            <div class="recent-list" style="margin-top:24px;">
+              <div class="recent-item"><span class="dot"></span><div>Scoped to <strong><%= user.username %></strong> only</div></div>
+              <div class="recent-item"><span class="dot"></span><div>Sent via the <span class="code">Authorization: Bearer &lt;token&gt;</span> header</div></div>
+              <div class="recent-item"><span class="dot"></span><div>Revocable at any time from this page</div></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right: active tokens -->
+        <div style="display:grid;gap:var(--sp24);">
+          <section class="settings-card">
+            <h2>Active tokens</h2>
+            <p class="muted" style="margin:8px 0 12px;"><%= tokens.length %> active for your account.</p>
+            <!-- _:chunk2api_ -->
+            <% if (tokens.length === 0) { %>
+              <p class="empty">No tokens yet — generate one on the left.</p>
+            <% } else { %>
+              <% tokens.forEach(function (t) { %>
+                <div class="token-row">
+                  <div style="min-width:0;flex:1;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span class="dot" style="background:var(--accent);"></span>
+                      <b style="font-size:14px;"><%= t.label || 'Personal access token' %></b>
+                    </div>
+                    <div class="mono-cell" style="margin-top:8px;"><%= t.access_token.slice(0, 14) %>•••••••••••</div>
+                    <div class="token-meta" style="text-align:left;margin-top:6px;">
+                      Issued <%= new Date(t.issued_at).toLocaleDateString() %> · expires <%= new Date(t.access_expires_at).toLocaleDateString() %>
+                    </div>
+                  </div>
+                  <form method="post" action="/api/tokens/revoke">
+                    <input type="hidden" name="access_token" value="<%= t.access_token %>" />
+                    <button type="submit" class="btn-sm-danger">Revoke</button>
+                  </form>
+                </div>
+              <% }); %>
+            <% } %>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <a href="/">Home</a><a href="/settings">Settings</a><a href="/demo">Demo</a>
+      <div style="margin-top:8px;">© 2026 authA — vibrant, flat &amp; fast.</div>
+    </footer>
+  </div>
+</body>
+</html>

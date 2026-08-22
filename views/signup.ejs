@@ -3,48 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Create account - authA</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <title>Create account — authA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
-  <div class="card">
-    <header class="header">
-      <img class="logo" src="/images/autha-logo.svg" alt="authA" />
-      <h1>Create account</h1>
-      <div class="subtitle">to continue to <span class="g-blue">authA</span></div>
-    </header>
-
-    <% if (error) { %>
-      <div class="error"><span>⚠</span><span><%= error %></span></div>
-    <% } %>
-
-    <form method="post" action="/signup">
-      <div class="field">
-        <input id="username" name="username" placeholder=" " required autofocus />
-        <label for="username">Username</label>
-      </div>
-
-      <div class="field">
-        <input id="password" name="password" type="password" placeholder=" " required minlength="6" />
-        <label for="password">Password</label>
-      </div>
-
-      <p class="muted">At least 6 characters. Passwords are stored securely hashed.</p>
-
-      <div class="row">
-        <a class="link" href="/login">Sign in instead</a>
-        <button class="btn-primary" type="submit">Create account</button>
-      </div>
-    </form>
-
-    <div class="foot">
-      <span>English (United States)</span>
-      <span>·</span>
-      <a href="#">Help</a>
-      <a href="#">Privacy</a>
-      <a href="#">Terms</a>
+  <div class="signup-shell rise">
+    <!-- Progress strip -->
+    <div class="steps">
+      <span class="step-g">1 · Account</span>
+      <span class="step-z"></span>
+      <span class="step-y">2</span>
+      <span class="step-z"></span>
+      <span class="step-y">3</span>
     </div>
+
+    <!-- Signup card -->
+    <section class="signup-card">
+      <h2>Create account</h2>
+      <p class="muted" style="margin-bottom:20px;">Pick a username &amp; password to get started.</p>
+
+      <% if (error) { %>
+        <div class="err-msg" style="margin-bottom:16px;"><%= error %></div>
+      <% } %>
+
+      <form method="post" action="/signup" style="display:flex;flex-direction:column;">
+        <div class="field">
+          <input type="text" name="username" placeholder=" " required autofocus />
+          <label>Username</label>
+        </div>
+        <div class="field">
+          <input type="password" name="password" placeholder=" " required minlength="6" />
+          <label>Password</label>
+        </div>
+        <p class="muted" style="margin-bottom:16px;">Password must be at least 6 characters.</p>
+        <button type="submit" class="btn btn-accent btn-block">Create account</button>
+      </form>
+
+      <div class="form-row" style="margin-top:16px;justify-content:center;">
+        <span class="muted">Already have an account?</span>
+        <a class="link" href="/login">Sign in</a>
+      </div>
+    </section>
   </div>
 </body>
 </html>

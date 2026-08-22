@@ -3,51 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Authorize <%= client.name %> - authA</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <title>Authorize — <%= client.name %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
-  <div class="card">
-    <header class="header">
-      <img class="logo" src="/images/autha-logo.svg" alt="authA" />
-      <h1>Sign in with <span class="g-blue">authA</span></h1>
-    </header>
-
-    <p class="permission">
-      <strong><%= client.name %></strong> wants to access your account
-      <strong><%= user.username %></strong>
-    </p>
-    <p class="center muted">This will allow <strong><%= client.name %></strong> to:</p>
-
-    <ul class="scope-list">
-      <% scopes.forEach(function (s) { %>
-        <li>View your basic profile (<%= s %>)</li>
-      <% }); %>
-    </ul>
-
-    <form method="post" action="/oauth/authorize" class="text-left">
-      <input type="hidden" name="client_id" value="<%= client.client_id %>" />
-      <input type="hidden" name="redirect_uri" value="<%= client.redirect_uri %>" />
-      <input type="hidden" name="state" value="<%= state %>" />
-      <input type="hidden" name="code_challenge" value="<%= code_challenge %>" />
-      <input type="hidden" name="code_challenge_method" value="<%= code_challenge_method %>" />
-      <input type="hidden" name="nonce" value="<%= nonce %>" />
-      <% if (client.public) { %>
-        <p class="muted">This app uses PKCE (public client).</p>
-      <% } %>
-
-      <div class="row">
-        <button class="btn-secondary" type="submit" name="approve" value="no">Cancel</button>
-        <button class="btn-primary" type="submit" name="approve" value="yes">Allow</button>
+  <div class="wrap">
+    <header class="navbar">
+      <div class="identity">
+        <div class="avatar">🔐</div>
+        <div class="name">authA</div>
+        <div class="email">authorization server</div>
       </div>
-    </form>
-
-    <div class="foot">
-      <a href="#">Help</a>
-      <a href="#">Privacy</a>
-      <a href="#">Terms</a>
-    </div>
+      <nav>
+        <a href="/" class="nav-pill">Console</a>
+        <a href="/logins" class="nav-pill">Activity</a>
+      </nav>
+    </header>
   </div>
+
+  <main class="wrap wrap-narrow" style="padding-top:16px;">
+    <div class="notice" style="margin-top:0;">🔒 This is authA's secure consent screen — no credentials are shared with apps.</div>
+
+    <!-- App + user summary -->
+    <section class="card-elev" style="max-width:520px;margin:24px auto;">
+      <div class="tile" style="margin:0 auto 20px;width:64px;height:64px;font-size:28px;border-radius:20px;">⚡</div>
+      <h2 class="center" style="text-align:center;"><%= client.name %></h2>
+      <p class="center muted" style="text-align:center;margin:8px 0 24px;">
+        wants to access your <strong>authA</strong> account
+      </p>
+
+      <div class="setting-row">
+        <div><b>Signed in as</b><span>Choose a different account</span></div>
+        <div class="chip chip-soft"><span class="dot" style="background:#22c51f;"></span> <%= user.username %></div>
+      </div>
+      <div class="setting-row">
+        <div><b>App ID</b><span>Registered client</span></div>
+        <span class="code"><%= client.client_id %></span>
+      </div>
+    </section>
+
+    <!-- Scopes -->
+    <section class="card-elev" style="max-width:520px;margin:0 auto 24px;">
+      <h3>This will allow <%= client.name %> to:</h3>
+      <div style="display:grid;gap:12px;margin-top:16px;">
+        <% scopes.forEach(function (s) { %>
+          <div class="setting-row">
+            <div class="recent-item"><span class="dot"></span><b style="font-size:14px;text-transform:capitalize;"><%= s %></b></div>
+            <span class="muted">
+              <% if (s === 'profile') { %>View your username &amp; display name<% } else if (s === 'email') { %>View your email address<% } else { %>Access your <%= s %> data<% } %>
+            </span>
+          </div>
+        <% }); %>
+      </div>
+      <p class="muted" style="margin-top:16px;">By allowing, authA will send you back to <span class="code"><%= client.redirect_uri %></span> with a one-time authorization code.</p>
+    </section>
+
+    <!-- Approve / Deny -->
+    <section style="max-width:520px;margin:0 auto;">
+      <form method="post" action="/oauth/authorize" style="display:flex;flex-direction:column;gap:12px;">
+        <input type="hidden" name="client_id" value="<%= client.client_id %>" />
+        <input type="hidden" name="redirect_uri" value="<%= client.redirect_uri %>" />
+        <input type="hidden" name="state" value="<%= state %>" />
+        <input type="hidden" name="code_challenge" value="<%= code_challenge %>" />
+        <input type="hidden" name="code_challenge_method" value="<%= code_challenge_method %>" />
+        <input type="hidden" name="nonce" value="<%= nonce %>" />
+        <button type="submit" name="approve" value="yes" class="btn btn-accent btn-block">Allow &amp; sign in</button>
+        <button type="submit" name="approve" value="no" class="btn btn-ghost btn-block">Deny</button>
+      </form>
+      <p class="center muted" style="margin-top:24px;">You can revoke access anytime from your settings.</p>
+    </section>
+  </main>
 </body>
 </html>

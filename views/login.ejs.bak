@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>authA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+        <header class="header">
+      <div class="account-panel">
+        <div class="avatar-wrapper">
+          <div class="avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M8 14s1.5 3 4 1"/>
+              <line x1="9" y1="9" x2="9.01" y2="9.01"/>
+            </svg>
+          </div>
+          <div class="online-dot"></div>
+        </div>
+        <div class="account-name">
+          <div class="name">Not signed in</div>
+          <div class="email">guest@authA</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="/demo" class="nav-link">Demo</a>
+        <a href="#" class="nav-link">Admin</a>
+        <a href="#" class="nav-link">Setting</a>
+        <a href="#" class="nav-link">API</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+    <div class="hero-content">
+      <h1>Welcome to authA</h1>
+      <p>Secure authentication system with multi-role support</p>
+      <div class="cta-buttons">
+        <a href="/login" class="btn btn-invert">Sign In</a>
+        <a href="/signup" class="btn">Create Account</a>
+      </div>
+    </div>
+    </main>
+
+    <!-- Sign In Form -->
+    <% if (error) { %>
+    <div class="error-msg"><%= error %></div>
+    <% } %>
+    <form method="post" action="/login" class="auth-form">
+      <input type="hidden" name="next" value="<%= next || '/' %>" />
+      <h2>Sign In</h2>
+      <div class="field">
+        <input type="text" name="username" class="input" placeholder=" " required autofocus />
+        <label>Username</label>
+      </div>
+      <div class="field">
+        <input type="password" name="password" class="input" placeholder=" " required />
+        <label>Password</label>
+      </div>
+      <div class="row">
+        <a href="/signup" class="link">Create account</a>
+        <button type="submit" class="btn">Sign In</button>
+      </div>
+    </form>
+
+    <section class="features">
+    <div class="feature-card">
+      <div class="icon">🔐</div>
+      <h3>Secure</h3>
+      <p>Bank-grade encryption for your data</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">👥</div>
+      <h3>Multi-role</h3>
+      <p>Demo, Admin, Setting, API access</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">⚡</div>
+      <h3>Fast</h3>
+      <p>Instant authentication</p>
+    </div>
+  </section>
+</body>
+</html>

@@ -23,25 +23,9 @@ const oauth = require('./oauth');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// ---------- User store (persisted in users.json) ----------
-const DATA_FILE = path.join(__dirname, 'users.json');
-
-// Load users from users.json on startup (file created automatically on first signup).
-function loadUsers() {
-  try {
-    const data = fs.readFileSync(DATA_FILE, 'utf8');
-    return JSON.parse(data);
-  } catch {
-    return [];
-  }
-}
-
-// Write users back to users.json.
-function saveUsers() {
-  fs.writeFileSync(DATA_FILE, JSON.stringify(users, null, 2));
-}
-
-const users = loadUsers();
+// ---------- User store (SQLite: auth.db) ----------
+// Users now live in the SQLite database (see db.js), no more users.json.
+const db = require('./db');
 
 // ---------- Middleware ----------
 app.set('view engine', 'ejs');
@@ -91,15 +75,14 @@ app.post('/signup', async (req, res) => {
   // Optional: redirect back after signup (for OAuth flows that start at signup).
   const next = req.body.next && req.body.next.startsWith('/') ? req.body.next : '/';
 
-  if (users.some((u) => u.username === username)) {
+  if (db.getUserByUsername(username)) {
     return res.status(409).render('signup', {
       error: 'That username is already taken.'
     });
   }
 
   const hash = await bcrypt.hash(password, 10);
-  users.push({ username, password: hash });
-  saveUsers(); // persist new account to users.json
+  db.insertUser(username, hash); // persist new account to auth.db
   req.session.user = { username };
   res.redirect(next);
 });
@@ -111,7 +94,7 @@ app.get('/login', (req, res) => {
 
 app.post('/login', async (req, res) => {
   const { username, password, next } = req.body;
-  const user = users.find((u) => u.username === username);
+  const user = db.getUserByUsername(username);
 
   // Only allow redirect back to local paths (prevents open-redirect abuse).
   const returnTo = next && next.startsWith('/') ? next : '/';
@@ -132,6 +115,118 @@ app.get('/logout', (req, res) => {
 });
 
 // ============================================================
+// /settings · /admin · /api — account pages (require sign-in)
+// ============================================================
+function requireLogin(req, res, redirectTo) {
+  if (!req.session.user) {
+    return res.redirect('/login?next=' + encodeURIComponent(redirectTo));
+  }
+  return null;
+}
+
+// ---------- Settings ----------
+app.get('/settings', (req, res) => {
+  if (requireLogin(req, res, '/settings')) return;
+  const dbUser = db.getUserByUsername(req.session.user.username);
+  res.render('settings', {
+    user: req.session.user,
+    prefs: req.session.user.prefs || {},
+    memberSince: dbUser ? dbUser.created_at : new Date().toISOString(),
+    notice: req.query.updated === '1' ? 'Preferences saved.' : null,
+    error: null
+  });
+});
+
+app.post('/settings', async (req, res) => {
+  if (requireLogin(req, res, '/settings')) return;
+  const render = (err, msg) =>
+    res.status(err ? 400 : 200).render('settings', {
+      user: req.session.user,
+      prefs: req.session.user.prefs || {},
+      memberSince: (db.getUserByUsername(req.session.user.username) || {}).created_at || new Date().toISOString(),
+      notice: msg,
+      error: err
+    });
+
+  if (req.body.action === 'password') {
+    const { current, next, confirm } = req.body;
+    const dbUser = db.getUserByUsername(req.session.user.username);
+    if (!dbUser || !(await bcrypt.compare(current || '', dbUser.password))) {
+      return render('Current password is incorrect.');
+    }
+    if (!next || next.length < 6) {
+      return render('New password must be at least 6 characters.');
+    }
+    if (next !== confirm) {
+      return render('New passwords do not match.');
+    }
+    const hash = await bcrypt.hash(next, 10);
+    db.updatePassword(req.session.user.username, hash);
+    return render(null, 'Password updated successfully.');
+  }
+
+  // Preferences
+  const prefs = {
+    notify: req.body.notify === 'on',
+    twoStep: req.body.twoStep === 'on',
+    keep: req.body.keep === 'on'
+  };
+  req.session.user.prefs = prefs;
+  res.redirect('/settings?updated=1');
+});
+
+// ---------- Admin ----------
+app.get('/admin', (req, res) => {
+  if (requireLogin(req, res, '/admin')) return;
+  const users = db.getUsers().map((u) => ({
+    username: u.username,
+    created_at: u.created_at
+  }));
+  res.render('admin', {
+    user: req.session.user,
+    users,
+    clients: oauth.platform.clients.slice().sort((a, b) => a.name.localeCompare(b.name)),
+    logins: oauth.platform.logins.slice().reverse(),
+    stats: {
+      users: users.length,
+      clients: oauth.platform.clients.length,
+      tokens: oauth.platform.tokens.length,
+      logins: oauth.platform.logins.length
+    }
+  });
+});
+
+// ---------- API access ----------
+app.get('/api', (req, res) => {
+  if (requireLogin(req, res, '/api')) return;
+  const newToken = req.session.newToken;
+  req.session.newToken = null;
+  const tokens = oauth.platform.tokens.filter(
+    (t) => t.client_id === 'api-self' && t.username === req.session.user.username
+  );
+  res.render('api', { user: req.session.user, tokens, newToken, error: null });
+});
+
+app.post('/api/tokens', (req, res) => {
+  if (requireLogin(req, res, '/api')) return;
+  req.session.newToken = oauth.platform.issuePersonalToken(req.session.user.username);
+  res.redirect('/api#new-token');
+});
+
+app.post('/api/tokens/revoke', (req, res) => {
+  if (requireLogin(req, res, '/api')) return;
+  const { access_token } = req.body;
+  const t = oauth.platform.tokens.find(
+    (x) =>
+      x.access_token === access_token &&
+      x.username === req.session.user.username &&
+      x.client_id === 'api-self'
+  );
+  if (t) oauth.platform.revokeToken(access_token);
+  res.redirect('/api');
+});
+
+// ============================================================
 // Demo third-party app (mounted under /demo - SAME server)
 // Instead of a separate app + port, everything lives together now.
 // ============================================================
@@ -141,7 +236,7 @@ const DEMO_BASE = process.env.PUBLIC_BASE_URL || ('http://localhost:' + PORT);
 const DEMO_REDIRECT_URI = DEMO_BASE + '/demo/callback';
 
 // Demo app landing page
-app.get('/demo', (req, res) => {
+app.get(['/demo', '/demo/'], (req, res) => {
   const state = Math.random().toString(36).slice(2); // simple CSRF protection
   const authorizeUrl =
     DEMO_BASE + '/oauth/authorize?response_type=code' +

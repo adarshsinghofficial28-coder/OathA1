@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — authA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="navbar">
+      <div style="display:flex;align-items:center;gap:16px;position:relative;">
+        <div class="avatar">⚙️</div>
+        <span class="online-dot" style="position:absolute;bottom:2px;right:2px;border:2px solid #fff;"></span>
+        <div class="identity">
+          <div class="name"><%= user.username %></div>
+          <div class="email">settings · account preferences</div>
+        </div>
+      </div>
+      <nav>
+        <a href="/" class="nav-pill">Dashboard</a>
+        <a href="/api" class="nav-pill">API</a>
+        <a href="/logins" class="nav-pill">Activity</a>
+        <a href="/settings" class="nav-pill" style="background:#000;color:#fff;">Settings</a>
+        <a href="/logout" class="btn-sm" style="background:#000;color:#fff;border-radius:50px;display:inline-flex;align-items:center;padding:8px 16px;">Sign out</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="page-head">
+        <div class="page-title">Account <span style="color:var(--accent);">settings</span></div>
+        <div class="page-sub">Manage your preferences, password and active session.</div>
+      </div>
+
+      <% if (notice) { %><div class="notice">✅ <%= notice %></div><% } %>
+      <% if (error) { %><div class="err-msg" style="margin:16px 0;"><%= error %></div><% } %>
+
+      <div class="split" style="align-items:start;margin-top:8px;">
+        <!-- Left column: preferences + security -->
+        <div style="display:grid;gap:var(--sp24);">
+
+          <form method="post" action="/settings" class="settings-card">
+            <input type="hidden" name="action" value="prefs" />
+            <h2>Preferences</h2>
+            <p class="muted" style="margin:8px 0 4px;">Tweak how authA behaves for you.</p>
+            <div class="setting-row">
+              <div><b>Email notifications</b><span>Get alerts for new sign-ins</span></div>
+              <label class="switch"><input type="checkbox" name="notify" <%= prefs.notify ? 'checked' : '' %> /><span class="slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div><b>Two-step verification</b><span>Require a code on new devices</span></div>
+              <label class="switch"><input type="checkbox" name="twoStep" <%= prefs.twoStep ? 'checked' : '' %> /><span class="slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div><b>Keep me signed in</b><span>Hold the session for 30 minutes</span></div>
+              <label class="switch"><input type="checkbox" name="keep" <%= prefs.keep ? 'checked' : '' %> /><span class="slider"></span></label>
+            </div>
+            <div style="margin-top:20px;">
+              <button type="submit" class="btn btn-accent">Save preferences</button>
+            </div>
+          </form>
+
+          <!-- _:chunk2a_ -->
+          <form method="post" action="/settings" class="settings-card">
+            <input type="hidden" name="action" value="password" />
+            <h2>Security</h2>
+            <p class="muted" style="margin:8px 0 4px;">Change your password to keep your account safe.</p>
+            <div class="field"><input type="password" name="current" placeholder=" " required autocomplete="current-password" /><label>Current password</label></div>
+            <div class="field"><input type="password" name="next" placeholder=" " required minlength="6" autocomplete="new-password" /><label>New password</label></div>
+            <div class="field"><input type="password" name="confirm" placeholder=" " required minlength="6" autocomplete="new-password" /><label>Confirm new password</label></div>
+            <button type="submit" class="btn btn-block">Update password</button>
+          </form>
+        </div>
+
+        <!-- Right column: profile + session -->
+        <div style="display:grid;gap:var(--sp24);">
+          <div class="settings-card">
+            <h2>Profile</h2>
+            <div style="display:flex;align-items:center;gap:16px;margin:20px 0;">
+              <div class="avatar" style="width:64px;height:64px;font-size:26px;"><%= user.username.charAt(0).toUpperCase() %></div>
+              <div>
+                <div style="font-size:18px;font-weight:700;"><%= user.username %></div>
+                <div class="muted"><%= user.username %>@example.com</div>
+              </div>
+            </div>
+            <div class="setting-row">
+              <span>Member since</span>
+              <b><%= new Date(memberSince).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) %></b>
+            </div>
+            <div class="setting-row">
+              <span>Account type</span>
+              <span class="chip chip-soft">Developer</span>
+            </div>
+            <div class="setting-row">
+              <span>Email verified</span>
+              <span class="chip chip-soft" style="color:#0b7a3b;"><span class="dot" style="background:#22c51f;"></span> Verified</span>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h2>Session</h2>
+            <p class="muted" style="margin:8px 0 20px;">Here's what's active on this device right now.</p>
+            <div class="setting-row">
+              <span>Status</span>
+              <span class="chip chip-soft"><span class="dot" style="background:#22c51f;"></span> Active</span>
+            </div>
+            <div class="setting-row">
+              <span>Expiry</span>
+              <b>30 min idle</b>
+            </div>
+            <div style="margin-top:20px;">
+              <a href="/logout" class="btn btn-ghost btn-block">Sign out of this device</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <a href="/">Home</a><a href="/demo">Demo</a><a href="/logins">Activity</a>
+      <div style="margin-top:8px;">© 2026 authA — vibrant, flat &amp; fast.</div>
+    </footer>
+  </div>
+</body>
+</html>

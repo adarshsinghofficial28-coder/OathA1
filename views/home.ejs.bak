@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - authA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <!-- Upper section: account + controls -->
+    <header class="header-section">
+      <!-- User account upper left -->
+      <div class="account-panel">
+        <div class="avatar-wrapper">
+          <div class="avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M8 14s1.5 3 4 1"/>
+              <line x1="9" y1="9" x2="9.01" y2="9.01"/>
+            </svg>
+          </div>
+          <div class="online-dot"></div>
+        </div>
+        <div class="account-name">
+          <div class="name">User</div>
+          <div class="email">user@email.com</div>
+        </div>
+      </div>
+
+      <!-- Upper middle/right: controls -->
+      <div class="controls">
+        <div class="control-panel">
+          <span class="control-icon demo">📊</span>
+          <span class="control-label">Demo</span>
+        </div>
+        <div class="control-panel">
+          <span class="control-icon admin">⚙️</span>
+          <span class="control-label">Admin</span>
+        </div>
+        <div class="control-panel">
+          <span class="control-icon settings">⚙️</span>
+          <span class="control-label">Setting</span>
+        </div>
+        <div class="control-panel">
+          <span class="control-icon api">🔌</span>
+          <span class="control-label">API</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="content">
+      <div class="dashboard">
+        <div class="welcome">
+          <h1>Welcome back!</h1>
+          <p>Select your role to access features</p>
+        </div>
+
+        <div class="role-grid">
+          <div class="role-card demo">
+            <div class="role-icon">📊</div>
+            <h3>Demo Mode</h3>
+            <p>Explore features without authentication</p>
+            <a href="/demo" class="btn btn-small">Enter Demo</a>
+          </div>
+          <div class="role-card admin">
+            <div class="role-icon">⚙️</div>
+            <h3>Admin Panel</h3>
+            <p>Full access to configuration</p>
+            <a href="/admin" class="btn btn-small">Access Admin</a>
+          </div>
+          <div class="role-card setting">
+            <div class="role-icon">⚙️</div>
+            <h3>Settings</h3>
+            <p>Configure your account</p>
+            <a href="/settings" class="btn btn-small">Go to Settings</a>
+          </div>
+          <div class="role-card api">
+            <div class="role-icon">🔌</div>
+            <h3>API Access</h3>
+            <p>Generate tokens for integration</p>
+            <a href="/api" class="btn btn-small">Generate Token</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

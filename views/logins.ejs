@@ -3,55 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sign-in activity - authA</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <title>Sign-in activity — authA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
-  <div class="card wide">
-    <header class="header">
-      <img class="logo" src="/images/autha-logo.svg" alt="authA" />
-      <h1>Sign-in activity</h1>
-      <div class="subtitle">
-        Every user who signed in through your apps
-        &nbsp;·&nbsp; <span class="g-blue"><%= total %></span> total
+  <% const apps = [...new Set(logins.map(l => l.app))].length; %>
+  <div class="wrap">
+    <header class="navbar">
+      <div class="identity">
+        <div class="avatar">🔎</div>
+        <div class="name">Sign-in activity</div>
+        <div class="email">authA · audit log</div>
       </div>
+      <nav>
+        <a href="/" class="nav-pill">Dashboard</a>
+        <a href="/demo" class="nav-pill">Demo</a>
+        <a href="/logins" class="nav-pill" style="background:#000;color:#fff;">Activity</a>
+      </nav>
     </header>
 
-    <% if (logins.length === 0) { %>
-      <p class="center muted">
-        No sign-ins yet. When someone clicks "Sign in with authA" in your app
-        and allows access, they will appear here automatically.
-      </p>
-    <% } else { %>
-      <div class="text-left">
-        <table class="logins-table">
-          <thead>
-            <tr>
-              <th>User</th>
-              <th>App</th>
-              <th>When</th>
-              <th>IP</th>
-            </tr>
-          </thead>
-          <tbody>
-            <% logins.forEach(function (l) { %>
-              <tr>
-                <td><strong><%= l.username %></strong></td>
-                <td><%= l.app %></td>
-                <td><%= l.at.replace('T', ' ').replace('Z', ' UTC') %></td>
-                <td><code><%= l.ip %></code></td>
-              </tr>
-            <% }); %>
-          </tbody>
-        </table>
-        <p class="muted">Data is stored in <code>logins.json</code> on the authA server.</p>
-      </div>
-    <% } %>
+    <main>
+      <h1 class="center" style="margin:16px 0;">Sign-in <span style="color:#0000ff">activity</span></h1>
+      <p class="center muted">Every user who signed in through your apps.</p>
 
-    <p class="center" style="margin-top:24px;">
-      <a class="link" href="/console">&larr; Back to Developer Console</a>
-    </p>
+      <div class="stat-strip" style="margin-top:32px;">
+        <div class="stat-card"><div class="stat-num"><%= total %></div><div class="stat-lab">Total sign-ins</div></div>
+        <div class="stat-card"><div class="stat-num"><%= logins.length %></div><div class="stat-lab">Events recorded</div></div>
+        <div class="stat-card"><div class="stat-num"><%= apps %></div><div class="stat-lab">Connected apps</div></div>
+      </div>
+
+      <section class="table-card" style="margin-top:32px;">
+        <% if (logins.length === 0) { %>
+          <p class="empty">No sign-ins yet. When someone clicks <span class="code">Sign in with authA</span> in your app and allows access, they appear here automatically.</p>
+        <% } else { %>
+          <table class="logins-table">
+            <thead>
+              <tr><th>User</th><th>App</th><th>When</th><th>IP</th></tr>
+            </thead>
+            <tbody>
+              <% logins.forEach(function (l) { %>
+                <tr>
+                  <td><strong><%= l.username %></strong></td>
+                  <td><%= l.app %></td>
+                  <td><%= l.at.replace('T', ' ').replace('Z', ' UTC') %></td>
+                  <td><span class="code"><%= l.ip %></span></td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        <% } %>
+      </section>
+      <p class="muted" style="margin-top:24px;">Data is stored in <span class="code">logins.json</span> on the authA server.</p>
+    </main>
   </div>
 </body>
 </html>

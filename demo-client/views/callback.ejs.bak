@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signed In - Demo App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="logo">Demo App</div>
+      <nav>
+        <a href="/demo" class="nav-link">Home</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <div class="hero-content">
+        <h1>Successfully Signed In!</h1>
+        <p>You have authenticated via authA. Profile data below.</p>
+        <div class="cta-buttons">
+          <a href="/demo" class="btn btn-invert">Back to Demo</a>
+        </div>
+      </div>
+    </main>
+
+    <div class="card">
+      <h3>User Profile</h3>
+      <pre class="kv" style="white-space: pre-wrap; font-size: 12px;"><%= JSON.stringify(me, null, 2) %></pre>
+    </div>
+
+    <div class="card" style="margin-top: var(--sp-16);">
+      <h3>Token Response</h3>
+      <pre class="kv" style="white-space: pre-wrap; font-size: 12px;"><%= JSON.stringify(tokenBody, null, 2) %></pre>
+      <p style="margin-top: var(--sp-12); font-size: 12px; color: var(--muted);">
+        Use this refresh URL to get new access tokens: <%= refreshUrl %>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

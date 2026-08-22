@@ -3,44 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home - authA</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <title>Dashboard — authA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
-  <div class="card">
-    <header class="header">
-      <img class="logo" src="/images/autha-logo.svg" alt="authA" />
-      <% if (user) { %>
-        <h1>Hi, <%= user.username %></h1>
-        <div class="subtitle">You are signed in to <span class="g-blue">authA</span></div>
-      <% } else { %>
-        <h1>Welcome</h1>
-        <div class="subtitle">Sign in to continue to <span class="g-blue">authA</span></div>
-      <% } %>
+  <div class="wrap">
+    <header class="navbar">
+      <div style="display:flex;align-items:center;gap:16px;position:relative;">
+        <div class="avatar">⚡</div>
+        <span class="online-dot" style="position:absolute;bottom:2px;right:2px;border:2px solid #fff;"></span>
+        <div class="identity">
+          <div class="name"><%= (user && user.username) ? user.username : 'Guest' %></div>
+          <div class="email">signed in · session active</div>
+        </div>
+      </div>
+      <nav>
+        <a href="/" class="nav-pill">Dashboard</a>
+        <a href="/integrate" class="nav-pill">Integrate</a>
+        <a href="/demo" class="nav-pill">Demo</a>
+        <a href="/api" class="nav-pill">API</a>
+        <a href="/settings" class="nav-pill">Settings</a>
+        <a href="/logins" class="nav-pill">Activity</a>
+        <a href="/logout" class="btn-sm" style="background:#000;color:#fff;border-radius:50px;display:inline-flex;align-items:center;padding:8px 16px;">Sign out</a>
+      </nav>
     </header>
 
-    <div class="center stack">
-      <% if (user) { %>
-        <img src="/images/autha-logo.svg" alt="authA" style="width:96px;height:96px;">
-        <p class="muted">Signed in as <strong><%= user.username %></strong></p>
-        <div class="row" style="justify-content:center;">
-          <a class="btn-secondary" href="/console">Developer Console</a>
-          <a class="btn-primary" href="/logout" style="text-decoration:none;">Sign out</a>
+    <main>
+      <section class="welcome-banner">
+        <div>
+          <div class="wb-title">Welcome back!</div>
+          <div class="wb-sub">Select a role below to explore what authA can do for you.</div>
         </div>
-      <% } else { %>
-        <a class="btn-primary" href="/login" style="text-decoration:none;">Sign in</a>
-        <p class="muted" style="margin-top:16px;">New here? <a class="link" href="/signup">Create account</a></p>
-      <% } %>
-    </div>
+        <a href="/demo" class="btn btn-invert">Launch demo →</a>
+      </section>
 
-    <div class="foot">
-      <span>English (United States)</span>
-      <span>·</span>
-      <a href="#">Help</a>
-      <a href="#">Privacy</a>
-      <a href="#">Terms</a>
-    </div>
+      <div class="role-grid">
+        <div class="role">
+          <div class="tile">📊</div>
+          <b>Demo</b>
+          <p>Explore features without authentication</p>
+          <a href="/demo">Enter Demo →</a>
+        </div>
+        <div class="role">
+          <div class="tile">🛠️</div>
+          <b>Admin</b>
+          <p>Full access to platform configuration</p>
+          <a href="/admin">Access Admin →</a>
+        </div>
+        <div class="role">
+          <div class="tile">⚙️</div>
+          <b>Settings</b>
+          <p>Configure your account preferences</p>
+          <a href="/settings">Go to Settings →</a>
+        </div>
+        <div class="role">
+          <div class="tile">🔌</div>
+          <b>API</b>
+          <p>Generate tokens for integration</p>
+          <a href="/api">Generate Token →</a>
+        </div>
+        <div class="role">
+          <div class="tile">🔗</div>
+          <b>Integrate</b>
+          <p>Create app credentials + download the authA bundle</p>
+          <a href="/integrate">Integrate →</a>
+        </div>
+      </div>
+    </main>
   </div>
 </body>
 </html>

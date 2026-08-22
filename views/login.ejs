@@ -3,49 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sign in - authA</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <title>Sign in — authA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
-  <div class="card">
-    <header class="header">
-      <img class="logo" src="/images/autha-logo.svg" alt="authA" />
-      <h1>Sign in</h1>
-      <div class="subtitle">to continue to <span class="g-blue">authA</span></div>
-    </header>
-
-    <% if (error) { %>
-      <div class="error"><span>⚠</span><span><%= error %></span></div>
-    <% } %>
-
-    <form method="post" action="/login">
-      <input type="hidden" name="next" value="<%= next %>" />
-
-      <div class="field">
-        <input id="username" name="username" placeholder=" " required autofocus />
-        <label for="username">Username</label>
+  <div class="auth-shell rise">
+    <!-- Brand panel -->
+    <section class="brand-panel">
+      <span class="brand-kicker">authA · identity layer</span>
+      <div class="brand-title">Sign in to<br />your space.</div>
+      <div class="brand-sub">Secure, multi-role authentication for your apps — built flat, fast and modern.</div>
+      <div class="point">
+        <i>🔐</i>
+        <div>
+          <b>Bank-grade sessions</b>
+          <span>Hashed credentials &amp; 30-minute idle expiry</span>
+        </div>
       </div>
-
-      <div class="field">
-        <input id="password" name="password" type="password" placeholder=" " required />
-        <label for="password">Password</label>
+      <div class="point">
+        <i>🛰️</i>
+        <div>
+          <b>One account, many roles</b>
+          <span>Demo · Admin · Settings · API access</span>
+        </div>
       </div>
-
-      <div class="row">
-        <a class="link" href="/signup">Create account</a>
-        <button class="btn-primary" type="submit">Sign in</button>
+      <div class="point">
+        <i>⚡</i>
+        <div>
+          <b>Instant OAuth</b>
+          <span>Drop-in sign-in for your third-party apps</span>
+        </div>
       </div>
-    </form>
+    </section>
 
-    <div class="foot">
-      <span>English (United States)</span>
-      <span>·</span>
-      <a href="/demo">Demo app</a>
-      <a href="#">Help</a>
-      <a href="#">Privacy</a>
-      <a href="#">Terms</a>
-    </div>
+    <!-- Sign-in card -->
+    <section class="card-elev">
+      <h2>Welcome back</h2>
+      <p class="muted" style="margin-bottom:20px;">Enter your credentials to continue.</p>
+
+      <% if (error) { %>
+        <div class="err-msg" style="margin-bottom:16px;"><%= error %></div>
+      <% } %>
+
+      <form method="post" action="/login" style="display:flex;flex-direction:column;">
+        <input type="hidden" name="next" value="<%= next || '/' %>" />
+        <div class="field">
+          <input type="text" name="username" placeholder=" " required autofocus />
+          <label>Username</label>
+        </div>
+        <div class="field">
+          <input type="password" name="password" placeholder=" " required />
+          <label>Password</label>
+        </div>
+        <button type="submit" class="btn btn-block">Sign in</button>
+      </form>
+
+      <div class="form-row" style="margin-top:16px;justify-content:center;">
+        <span class="muted">New here?</span>
+        <a class="link" href="/signup">Create an account</a>
+      </div>
+    </section>
   </div>
 </body>
 </html>

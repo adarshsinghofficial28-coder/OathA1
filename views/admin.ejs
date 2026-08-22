@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — authA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="navbar">
+      <div class="identity">
+        <div class="avatar">🛠️</div>
+        <div class="name">Admin panel</div>
+        <div class="email">platform overview · signed in as <%= user.username %></div>
+      </div>
+      <nav>
+        <a href="/" class="nav-pill">Dashboard</a>
+        <a href="/api" class="nav-pill">API</a>
+        <a href="/logins" class="nav-pill">Activity</a>
+        <a href="/admin" class="nav-pill" style="background:#000;color:#fff;">Admin</a>
+        <a href="/logout" class="btn-sm" style="background:#000;color:#fff;border-radius:50px;display:inline-flex;align-items:center;padding:8px 16px;">Sign out</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Admin banner -->
+      <section class="welcome-banner">
+        <div>
+          <div class="wb-title">Admin panel</div>
+          <div class="wb-sub">A live snapshot of the authA platform — every number below reflects real stored data.</div>
+        </div>
+        <span class="chip chip-soft"><span class="dot" style="background:#22c51f;"></span> Live</span>
+      </section>
+
+      <!-- Stats -->
+      <div class="stat-strip" style="margin-top:32px;">
+        <div class="stat-card"><div class="stat-num"><%= stats.users %></div><div class="stat-lab">Registered users</div></div>
+        <div class="stat-card"><div class="stat-num"><%= stats.clients %></div><div class="stat-lab">OAuth apps</div></div>
+        <div class="stat-card"><div class="stat-num"><%= stats.tokens %></div><div class="stat-lab">Tokens issued</div></div>
+        <div class="stat-card"><div class="stat-num"><%= stats.logins %></div><div class="stat-lab">Sign-ins recorded</div></div>
+      </div>
+
+      <!-- Users table -->
+      <section class="table-card" style="margin-top:32px;">
+        <h2>Users</h2>
+        <p class="muted" style="margin:8px 0 16px;">Every account on the platform.</p>
+        <% if (users.length === 0) { %>
+          <p class="empty">No users yet.</p>
+        <% } else { %>
+          <table class="logins-table">
+            <thead><tr><th>Username</th><th>Created</th></tr></thead>
+            <tbody>
+              <% users.forEach(function (u) { %>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:10px;"><span class="dot" style="background:var(--accent);"></span><strong><%= u.username %></strong></div></td>
+                  <td><%= u.created_at %></td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        <% } %>
+      </section>
+
+      <!-- _:chunk2admin_ -->
+      <!-- Registered OAuth apps -->
+      <section class="table-card" style="margin-top:32px;">
+        <h2>Registered OAuth apps</h2>
+        <p class="muted" style="margin:8px 0 16px;">Third-party applications allowed to use authA sign-in.</p>
+        <% if (clients.length === 0) { %>
+          <p class="empty">No apps registered yet.</p>
+        <% } else { %>
+          <table class="logins-table">
+            <thead><tr><th>App</th><th>Client ID</th><th>Owner</th><th>Type</th><th>Redirect URI</th></tr></thead>
+            <tbody>
+              <% clients.forEach(function (c) { %>
+                <tr>
+                  <td><strong><%= c.name %></strong></td>
+                  <td><span class="mono-cell"><%= c.client_id %></span></td>
+                  <td><%= c.owner || '—' %></td>
+                  <td>
+                    <% if (c.public) { %><span class="badge-type badge-public">Public</span><% } else { %><span class="badge-type badge-conf">Confidential</span><% } %>
+                  </td>
+                  <td><span class="mono-cell"><%= c.redirect_uri %></span></td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        <% } %>
+      </section>
+
+      <!-- Recent activity -->
+      <section class="table-card" style="margin-top:32px;">
+        <h2>Recent activity</h2>
+        <p class="muted" style="margin:8px 0 16px;">Latest sign-in events across the platform.</p>
+        <% if (logins.length === 0) { %>
+          <p class="empty">No sign-ins recorded yet.</p>
+        <% } else { %>
+          <div class="recent-list">
+            <% logins.slice(0, 6).forEach(function (l) { %>
+              <div class="recent-item">
+                <span class="dot"></span>
+                <div><strong><%= l.username %></strong> signed in via <span class="code"><%= l.app %></span></div>
+                <div style="margin-left:auto;" class="muted"><%= new Date(l.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) %></div>
+              </div>
+            <% }); %>
+          </div>
+        <% } %>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <a href="/">Home</a><a href="/settings">Settings</a><a href="/api">API Access</a>
+      <div style="margin-top:8px;">© 2026 authA — vibrant, flat &amp; fast.</div>
+    </footer>
+  </div>
+</body>
+</html>
